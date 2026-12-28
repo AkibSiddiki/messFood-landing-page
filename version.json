@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "apk_file": "releases/messfood-1.0.0.apk",
+  "apk_url": "https://raw.githubusercontent.com/AkibSiddiki/messFood-landing-page/main/releases/messfood-1.0.0.apk",
+  "release_notes": "Initial release of MessFood with Today's Meal first on Home, improved Meal Editor, Bazar Serial, and WhatsApp Summary.",
+  "force_update": false,
+  "released_at": "2026-12-28"
+}

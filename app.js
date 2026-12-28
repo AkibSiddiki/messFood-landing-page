@@ -129,3 +129,37 @@ copyBtn?.addEventListener('click', async () => {
     copyBtn.textContent = 'Copy manually';
   }
 });
+
+// Load latest APK release metadata from version.json
+async function loadLatestRelease() {
+  try {
+    const res = await fetch(`./version.json?t=${Date.now()}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.version) return;
+
+    const apkHref = data.apk_file || data.apk_url;
+    const fileName = `messfood-${data.version}.apk`;
+    const heroBtn = document.getElementById('hero-download-btn');
+    const ctaBtn = document.getElementById('cta-download-btn');
+    const metaEl = document.getElementById('latest-version-meta');
+
+    if (heroBtn && apkHref) {
+      heroBtn.setAttribute('href', apkHref);
+      heroBtn.setAttribute('download', fileName);
+    }
+    if (ctaBtn && apkHref) {
+      ctaBtn.setAttribute('href', apkHref);
+      ctaBtn.setAttribute('download', fileName);
+      ctaBtn.textContent = `Download APK (v${data.version})`;
+    }
+    if (metaEl) {
+      const notes = data.release_notes ? ` — ${data.release_notes}` : '';
+      metaEl.textContent = `Latest release: v${data.version} (${fileName})${notes}`;
+    }
+  } catch {
+    // Keep static fallback attributes if version.json cannot be fetched.
+  }
+}
+
+loadLatestRelease();
