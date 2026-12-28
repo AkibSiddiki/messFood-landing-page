@@ -129,29 +129,82 @@ copyBtn?.addEventListener('click', async () => {
   }
 });
 
-// Load latest APK release metadata from version.json
+// Load latest APK download link from GitHub Releases (with version.json fallback)
+const GITHUB_LATEST_RELEASE_API =
+  'https://api.github.com/repos/AkibSiddiki/messFood-landing-page/releases/latest';
+
+function applyReleaseUI({ versionLabel, apkUrl, fileName, sizeBytes, releaseUrl }) {
+  const heroBtn = document.getElementById('hero-download-btn');
+  const heroLabel = document.getElementById('hero-download-label');
+  const headerBtn = document.getElementById('header-download-btn');
+  const metaEl = document.getElementById('release-meta');
+
+  if (heroBtn && apkUrl) {
+    heroBtn.setAttribute('href', apkUrl);
+    if (fileName) heroBtn.setAttribute('download', fileName);
+  }
+  if (heroLabel && versionLabel) {
+    heroLabel.textContent = `Download Android APK (${versionLabel})`;
+  }
+  if (headerBtn && apkUrl) {
+    headerBtn.setAttribute('href', apkUrl);
+    if (fileName) headerBtn.setAttribute('download', fileName);
+  }
+  if (metaEl && versionLabel) {
+    const sizeText = sizeBytes
+      ? ` • ${(sizeBytes / (1024 * 1024)).toFixed(1)} MB`
+      : '';
+    const fileText = fileName ? ` • ${fileName}` : '';
+    const link = document.createElement('a');
+    link.href = releaseUrl || 'https://github.com/AkibSiddiki/messFood-landing-page/releases/latest';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = versionLabel;
+
+    metaEl.textContent = 'Latest GitHub Release: ';
+    metaEl.append(link, `${fileText}${sizeText}`);
+  }
+}
+
 async function loadLatestRelease() {
+  try {
+    const ghRes = await fetch(GITHUB_LATEST_RELEASE_API, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (ghRes.ok) {
+      const release = await ghRes.json();
+      const apkAsset = Array.isArray(release.assets)
+        ? release.assets.find((a) => a.name?.toLowerCase().endsWith('.apk'))
+        : null;
+
+      if (apkAsset?.browser_download_url) {
+        applyReleaseUI({
+          versionLabel: release.tag_name || release.name || 'Latest',
+          apkUrl: apkAsset.browser_download_url,
+          fileName: apkAsset.name,
+          sizeBytes: apkAsset.size,
+          releaseUrl: release.html_url,
+        });
+        return;
+      }
+    }
+  } catch {
+    // Fall back to version.json below.
+  }
+
   try {
     const res = await fetch(`./version.json?t=${Date.now()}`);
     if (!res.ok) return;
     const data = await res.json();
-    if (!data || !data.version) return;
+    if (!data?.version) return;
 
-    const apkHref = data.apk_file || data.apk_url;
-    const fileName = `messfood-${data.version}.apk`;
-    const heroBtn = document.getElementById('hero-download-btn');
-    const headerBtn = document.getElementById('header-download-btn');
-
-    if (heroBtn && apkHref) {
-      heroBtn.setAttribute('href', apkHref);
-      heroBtn.setAttribute('download', fileName);
-    }
-    if (headerBtn && apkHref) {
-      headerBtn.setAttribute('href', apkHref);
-      headerBtn.setAttribute('download', fileName);
-    }
+    applyReleaseUI({
+      versionLabel: `v${data.version}`,
+      apkUrl: data.apk_url || data.apk_file,
+      fileName: `messfood-${data.version}.apk`,
+    });
   } catch {
-    // Keep static fallback attributes if version.json cannot be fetched.
+    // Keep static GitHub Releases link if offline.
   }
 }
 
