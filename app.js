@@ -89,7 +89,6 @@ const summaryDialog = document.getElementById('summary-dialog');
 const openButtons = [
   document.getElementById('open-summary-btn'),
   document.getElementById('hero-demo-btn'),
-  document.getElementById('cta-summary-btn'),
 ];
 
 for (const btn of openButtons) {
@@ -141,21 +140,15 @@ async function loadLatestRelease() {
     const apkHref = data.apk_file || data.apk_url;
     const fileName = `messfood-${data.version}.apk`;
     const heroBtn = document.getElementById('hero-download-btn');
-    const ctaBtn = document.getElementById('cta-download-btn');
-    const metaEl = document.getElementById('latest-version-meta');
+    const headerBtn = document.getElementById('header-download-btn');
 
     if (heroBtn && apkHref) {
       heroBtn.setAttribute('href', apkHref);
       heroBtn.setAttribute('download', fileName);
     }
-    if (ctaBtn && apkHref) {
-      ctaBtn.setAttribute('href', apkHref);
-      ctaBtn.setAttribute('download', fileName);
-      ctaBtn.textContent = `Download APK (v${data.version})`;
-    }
-    if (metaEl) {
-      const notes = data.release_notes ? ` — ${data.release_notes}` : '';
-      metaEl.textContent = `Latest release: v${data.version} (${fileName})${notes}`;
+    if (headerBtn && apkHref) {
+      headerBtn.setAttribute('href', apkHref);
+      headerBtn.setAttribute('download', fileName);
     }
   } catch {
     // Keep static fallback attributes if version.json cannot be fetched.

@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>MessFood — Simple Mess Meal, Bazar &amp; Ledger Manager</title>
   <meta name="description" content="Track daily mess meals, bazar expenses, bazar serial, and automatic monthly balances with one-tap WhatsApp summary.">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -15,29 +16,17 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="MessFood home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
-            <path d="M7 2v20"/>
-            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
-          </svg>
-        </span>
+        <img src="assets/app-icon.png" alt="" width="36" height="36" class="brand-icon">
         <span class="brand-name">MessFood</span>
       </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#how-it-works">How it works</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </nav>
 
       <div class="header-actions">
         <button type="button" class="btn btn-secondary btn-sm" id="open-summary-btn">
           WhatsApp Preview
         </button>
-        <a class="btn btn-primary btn-sm" href="#download">Get App</a>
+        <a class="btn btn-primary btn-sm" id="header-download-btn" href="releases/messfood-1.0.0.apk" download="messfood-1.0.0.apk">
+          Get App
+        </a>
       </div>
     </div>
   </header>
@@ -48,7 +37,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Built for Bachelor &amp; Student Messes</p>
-          <h1>Track daily meals, bazar &amp; monthly হিসাব without spreadsheets.</h1>
+          <h1>Track daily meals, bazar &amp; monthly <span lang="bn">হিসাব</span> without spreadsheets.</h1>
           <p class="hero-subtitle">
             <strong>MessFood</strong> keeps your entire mess organized in Bangla — from today's meal counts and bazar serials to automatic meal rates and one-tap WhatsApp group summaries.
           </p>
@@ -278,146 +267,7 @@
         </div>
       </div>
     </section>
-
-    <!-- Features -->
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Everything a Mess Needs</p>
-          <h2>Designed for fast daily logging and zero month-end confusion.</h2>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🍽️</div>
-            <h3>Today's Meal First</h3>
-            <p>Open Home and immediately see today's Breakfast/Sehri, Lunch, Dinner, and total headcount for cooking.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">⚡</div>
-            <h3>One-Tap Meal Stepper</h3>
-            <p>Log 0, 0.5, 1, 1.5, or 2 meals in a single tap, add guests with <code>+অতিথি</code>, and switch to Sehri mode during Ramadan.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🛒</div>
-            <h3>Bazar Log &amp; Serial</h3>
-            <p>Record every bazar trip with amount and notes, filter by buyer, and view your monthly bazar serial list cleanly.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📊</div>
-            <h3>Automatic Meal Rate &amp; Ledger</h3>
-            <p>Real-time meal rate calculation shows each member's total meals, bazar contribution, and exact surplus or due.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">💬</div>
-            <h3>WhatsApp Group Summary</h3>
-            <p>Copy a clean, formatted Bangla monthly summary for WhatsApp or Messenger with a single tap.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🌙</div>
-            <h3>Offline Cache &amp; Dark Mode</h3>
-            <p>Access saved monthly data even when offline, and switch effortlessly between light and dark themes.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section id="how-it-works" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Simple Workflow</p>
-          <h2>Up and running in three steps.</h2>
-        </div>
-
-        <ol class="steps-grid">
-          <li class="step-card">
-            <span class="step-num">01</span>
-            <h3>Sign in with your PIN</h3>
-            <p>Each member signs in with their name and 4–6 digit PIN. Managers get extra controls to edit past meals or any member.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-num">02</span>
-            <h3>Log meals &amp; bazar daily</h3>
-            <p>Members tap their daily meal counts in seconds and buyers add bazar expenses right after shopping.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-num">03</span>
-            <h3>Settle up at month end</h3>
-            <p>Check the live ledger to see who receives and who pays, then share the formatted summary in your mess group chat.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="section">
-      <div class="container faq-container">
-        <div class="section-head">
-          <p class="eyebrow">FAQ</p>
-          <h2>Common questions</h2>
-        </div>
-
-        <div class="accordion" aria-label="Frequently asked questions">
-          <details open>
-            <summary>Can members edit their own meals?</summary>
-            <div class="faq-body">
-              <p>Yes. Members can log and update today's meals directly. Past dates are locked for members so the monthly count stays accurate, while managers can adjust any date or member.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Does it support Ramadan Sehri mode?</summary>
-            <div class="faq-body">
-              <p>Yes! Switch the morning slot between <span lang="bn">সকালের নাস্তা</span> and <span lang="bn">সেহরি</span> from the meal editor or settings, and all labels update across the app.</p>
-            </div>
-          </details>
-          <details>
-            <summary>What happens if I don't have internet?</summary>
-            <div class="faq-body">
-              <p>MessFood caches your monthly dashboard locally so you can still view meals, bazar entries, and balances offline.</p>
-            </div>
-          </details>
-          <details>
-            <summary>How is the meal rate calculated?</summary>
-            <div class="faq-body">
-              <p>Meal rate is calculated automatically as <strong>Total Bazar ÷ Total Meals</strong> for the selected month, and each member's balance is <strong>Bazar Paid − (Meals × Meal Rate)</strong>.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Download / CTA -->
-    <section id="download" class="section cta-section">
-      <div class="container cta-box">
-        <div>
-          <h2>Ready to simplify your mess?</h2>
-          <p>Switch from messy notebooks and Excel sheets to MessFood.</p>
-          <p class="footer-note" id="latest-version-meta">Latest release: v1.0.0 (messfood-1.0.0.apk)</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary" id="cta-download-btn" href="releases/messfood-1.0.0.apk" download="messfood-1.0.0.apk">
-            Download APK (v1.0.0)
-          </a>
-          <button type="button" class="btn btn-secondary" id="cta-summary-btn">
-            View Sample WhatsApp Report
-          </button>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><strong>MessFood</strong> — Built for hassle-free mess management.</p>
-      <p class="footer-note">Lightweight, fast, and Bangla-first.</p>
-    </div>
-  </footer>
 
   <!-- Native Modal Dialog for WhatsApp Summary Preview -->
   <dialog id="summary-dialog" closedby="any" aria-labelledby="summary-dialog-title">
