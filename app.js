@@ -129,9 +129,44 @@ copyBtn?.addEventListener('click', async () => {
   }
 });
 
-// Load latest APK download link from GitHub Releases (with version.json fallback)
+// Load latest APK download link from GitHub Releases (with cache + version.json fallback)
 const GITHUB_LATEST_RELEASE_API =
   'https://api.github.com/repos/AkibSiddiki/messFood-landing-page/releases/latest';
+const GITHUB_LATEST_APK_URL =
+  'https://github.com/AkibSiddiki/messFood-landing-page/releases/latest/download/app-release.apk';
+const RELEASE_CACHE_KEY = 'messfood_latest_release_v1';
+const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;
+
+function readCachedRelease() {
+  try {
+    const raw = localStorage.getItem(RELEASE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.data?.apkUrl) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedRelease(data) {
+  try {
+    localStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+  } catch {
+    // Ignore storage quota or privacy mode errors.
+  }
+}
+
+function getFileNameFromUrl(url, fallback) {
+  try {
+    const pathname = new URL(url).pathname;
+    const last = pathname.split('/').filter(Boolean).pop();
+    if (last?.toLowerCase().endsWith('.apk')) return last;
+  } catch {
+    // Ignore invalid URL.
+  }
+  return fallback;
+}
 
 function applyReleaseUI({ versionLabel, apkUrl, fileName, sizeBytes, releaseUrl }) {
   const heroBtn = document.getElementById('hero-download-btn');
@@ -167,6 +202,12 @@ function applyReleaseUI({ versionLabel, apkUrl, fileName, sizeBytes, releaseUrl 
 }
 
 async function loadLatestRelease() {
+  const cached = readCachedRelease();
+  if (cached && Date.now() - cached.ts < RELEASE_CACHE_TTL_MS) {
+    applyReleaseUI(cached.data);
+    return;
+  }
+
   try {
     const ghRes = await fetch(GITHUB_LATEST_RELEASE_API, {
       headers: { Accept: 'application/vnd.github+json' },
@@ -178,18 +219,25 @@ async function loadLatestRelease() {
         : null;
 
       if (apkAsset?.browser_download_url) {
-        applyReleaseUI({
+        const info = {
           versionLabel: release.tag_name || release.name || 'Latest',
           apkUrl: apkAsset.browser_download_url,
           fileName: apkAsset.name,
           sizeBytes: apkAsset.size,
           releaseUrl: release.html_url,
-        });
+        };
+        writeCachedRelease(info);
+        applyReleaseUI(info);
         return;
       }
     }
   } catch {
-    // Fall back to version.json below.
+    // Fall back to cache / version.json below.
+  }
+
+  if (cached?.data) {
+    applyReleaseUI(cached.data);
+    return;
   }
 
   try {
@@ -198,13 +246,18 @@ async function loadLatestRelease() {
     const data = await res.json();
     if (!data?.version) return;
 
+    const rawUrl = data.apk_url || data.apk_file || GITHUB_LATEST_APK_URL;
+    const isGitHubReleaseUrl = rawUrl.includes('github.com/AkibSiddiki/messFood-landing-page/releases/');
+    const apkUrl = isGitHubReleaseUrl ? GITHUB_LATEST_APK_URL : rawUrl;
+    const fileName = getFileNameFromUrl(apkUrl, `messfood-${data.version}.apk`);
+
     applyReleaseUI({
       versionLabel: `v${data.version}`,
-      apkUrl: data.apk_url || data.apk_file,
-      fileName: `messfood-${data.version}.apk`,
+      apkUrl,
+      fileName,
     });
   } catch {
-    // Keep static GitHub Releases link if offline.
+    // Keep static GitHub Releases latest APK link if offline.
   }
 }
 

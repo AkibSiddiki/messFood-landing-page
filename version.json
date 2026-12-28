@@ -1,9 +1,9 @@
 {
-  "version": "1.0.2",
-  "build": 2,
-  "apk_file": "https://github.com/AkibSiddiki/messFood-landing-page/releases/download/v1.0.2/app-release.apk",
-  "apk_url": "https://github.com/AkibSiddiki/messFood-landing-page/releases/download/v1.0.2/app-release.apk",
-  "release_notes": "UI updated",
+  "version": "1.0.6",
+  "build": 6,
+  "apk_file": "https://github.com/AkibSiddiki/messFood-landing-page/releases/download/v1.0.6/app-release.apk",
+  "apk_url": "https://github.com/AkibSiddiki/messFood-landing-page/releases/download/v1.0.6/app-release.apk",
+  "release_notes": "UI Improved",
   "force_update": false,
   "released_at": "2026-12-28"
 }
