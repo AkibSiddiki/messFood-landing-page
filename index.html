@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>MessFood — Simple Mess Meal, Bazar &amp; Ledger Manager</title>
+  <meta name="description" content="Track daily mess meals, bazar expenses, bazar serial, and automatic monthly balances with one-tap WhatsApp summary.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="MessFood home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          </svg>
+        </span>
+        <span class="brand-name">MessFood</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="open-summary-btn">
+          WhatsApp Preview
+        </button>
+        <a class="btn btn-primary btn-sm" href="#download">Get App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Built for Bachelor &amp; Student Messes</p>
+          <h1>Track daily meals, bazar &amp; monthly হিসাব without spreadsheets.</h1>
+          <p class="hero-subtitle">
+            <strong>MessFood</strong> keeps your entire mess organized in Bangla — from today's meal counts and bazar serials to automatic meal rates and one-tap WhatsApp group summaries.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#download">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download Android APK
+            </a>
+            <button type="button" class="btn btn-secondary" id="hero-demo-btn">
+              Preview WhatsApp Summary
+            </button>
+          </div>
+          <ul class="hero-highlights" aria-label="Key benefits">
+            <li>Today's meal first on Home</li>
+            <li>Sehri &amp; Breakfast mode</li>
+            <li>Offline cache support</li>
+          </ul>
+        </div>
+
+        <!-- Interactive App Preview -->
+        <div class="hero-preview" aria-label="Interactive MessFood app preview">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-appbar">
+              <div>
+                <div class="appbar-title" lang="bn">মেস ম্যানেজার</div>
+                <div class="appbar-sub" lang="bn">Apu • ম্যানেজার</div>
+              </div>
+              <span class="month-pill" lang="bn">ডিসে ২০২৬</span>
+            </div>
+
+            <div class="phone-screen" id="phone-screen">
+              <!-- Tab 0: Home -->
+              <div class="phone-panel" data-panel="home">
+                <div class="section-label" lang="bn">আজকের মিল (২৮ ডিসে)</div>
+                <div class="today-card">
+                  <div class="today-counts">
+                    <div>
+                      <span lang="bn" class="slot-label" id="preview-morning-label">সকাল</span>
+                      <strong id="home-breakfast-total">৪.৫</strong>
+                    </div>
+                    <div>
+                      <span lang="bn" class="slot-label">দুপুর</span>
+                      <strong id="home-lunch-total">৮</strong>
+                    </div>
+                    <div>
+                      <span lang="bn" class="slot-label">রাত</span>
+                      <strong id="home-dinner-total">৭.৫</strong>
+                    </div>
+                    <div class="total-col">
+                      <span lang="bn" class="slot-label">মোট</span>
+                      <strong id="home-all-total">২০</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="balance-card">
+                  <div class="balance-top">
+                    <span lang="bn">হাই Apu, এই মাসের হিসাব</span>
+                    <span class="badge-surplus" lang="bn">আপনি পাবেন</span>
+                  </div>
+                  <div class="balance-amount" lang="bn">+৳১,২৪০.০০</div>
+                  <div class="balance-meta" lang="bn">বাজার ৳৩,৫০০ − মিল খরচ ৳২,২৬০</div>
+                </div>
+
+                <div class="kpi-mini-grid">
+                  <div class="kpi-mini">
+                    <span lang="bn">মিল রেট</span>
+                    <strong lang="bn">৳৫৮.৫০</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span lang="bn">মোট বাজার</span>
+                    <strong lang="bn">৳১৮,৪২০</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 1: Meals (Interactive!) -->
+              <div class="phone-panel" data-panel="meals" hidden>
+                <div class="meal-editor-head">
+                  <div>
+                    <div class="editor-title" lang="bn">মিল এডিট (Apu)</div>
+                    <div class="editor-sub" lang="bn">সংখ্যা বা +অতিথি চাপুন</div>
+                  </div>
+                  <div class="editor-total-badge">
+                    <span lang="bn">মোট</span>
+                    <strong id="demo-meal-total">2</strong>
+                  </div>
+                </div>
+
+                <div class="mode-switch" role="group" aria-label="Morning meal mode">
+                  <button type="button" class="mode-btn is-active" data-mode="breakfast" lang="bn">সকালের নাস্তা</button>
+                  <button type="button" class="mode-btn" data-mode="sehri" lang="bn">সেহরি</button>
+                </div>
+
+                <div class="meal-slot-card" data-slot="breakfast">
+                  <div class="slot-top">
+                    <span class="slot-name" id="demo-morning-title" lang="bn">সকালের নাস্তা</span>
+                    <div class="slot-controls">
+                      <button type="button" class="step-btn" data-delta="-0.5" aria-label="Decrease breakfast">−</button>
+                      <span class="step-val" data-val="0">0</span>
+                      <button type="button" class="step-btn" data-delta="0.5" aria-label="Increase breakfast">+</button>
+                      <button type="button" class="guest-btn" data-delta="1" lang="bn">+অতিথি</button>
+                    </div>
+                  </div>
+                  <div class="preset-row">
+                    <button type="button" class="preset-btn is-active" data-preset="0">0</button>
+                    <button type="button" class="preset-btn" data-preset="0.5">0.5</button>
+                    <button type="button" class="preset-btn" data-preset="1">1</button>
+                    <button type="button" class="preset-btn" data-preset="1.5">1.5</button>
+                    <button type="button" class="preset-btn" data-preset="2">2</button>
+                  </div>
+                </div>
+
+                <div class="meal-slot-card" data-slot="lunch">
+                  <div class="slot-top">
+                    <span class="slot-name" lang="bn">দুপুর</span>
+                    <div class="slot-controls">
+                      <button type="button" class="step-btn" data-delta="-0.5" aria-label="Decrease lunch">−</button>
+                      <span class="step-val" data-val="1">1</span>
+                      <button type="button" class="step-btn" data-delta="0.5" aria-label="Increase lunch">+</button>
+                      <button type="button" class="guest-btn" data-delta="1" lang="bn">+অতিথি</button>
+                    </div>
+                  </div>
+                  <div class="preset-row">
+                    <button type="button" class="preset-btn" data-preset="0">0</button>
+                    <button type="button" class="preset-btn" data-preset="0.5">0.5</button>
+                    <button type="button" class="preset-btn is-active" data-preset="1">1</button>
+                    <button type="button" class="preset-btn" data-preset="1.5">1.5</button>
+                    <button type="button" class="preset-btn" data-preset="2">2</button>
+                  </div>
+                </div>
+
+                <div class="meal-slot-card" data-slot="dinner">
+                  <div class="slot-top">
+                    <span class="slot-name" lang="bn">রাত</span>
+                    <div class="slot-controls">
+                      <button type="button" class="step-btn" data-delta="-0.5" aria-label="Decrease dinner">−</button>
+                      <span class="step-val" data-val="1">1</span>
+                      <button type="button" class="step-btn" data-delta="0.5" aria-label="Increase dinner">+</button>
+                      <button type="button" class="guest-btn" data-delta="1" lang="bn">+অতিথি</button>
+                    </div>
+                  </div>
+                  <div class="preset-row">
+                    <button type="button" class="preset-btn" data-preset="0">0</button>
+                    <button type="button" class="preset-btn" data-preset="0.5">0.5</button>
+                    <button type="button" class="preset-btn is-active" data-preset="1">1</button>
+                    <button type="button" class="preset-btn" data-preset="1.5">1.5</button>
+                    <button type="button" class="preset-btn" data-preset="2">2</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: Bazar -->
+              <div class="phone-panel" data-panel="bazar" hidden>
+                <div class="serial-card">
+                  <div class="serial-title" lang="bn">বাজারের সিরিয়াল (ডিসে ২০২৬)</div>
+                  <div class="serial-chips">
+                    <span class="serial-chip"><b>1</b> Foysal</span>
+                    <span class="serial-chip"><b>2</b> Al-Amin</span>
+                    <span class="serial-chip"><b>3</b> Rizwan</span>
+                    <span class="serial-chip"><b>4</b> Sujon</span>
+                    <span class="serial-chip"><b>5</b> Sariful</span>
+                    <span class="serial-chip"><b>6</b> Apu</span>
+                    <span class="serial-chip"><b>7</b> Zilani</span>
+                    <span class="serial-chip"><b>8</b> Sohel</span>
+                  </div>
+                </div>
+                <div class="bazar-list">
+                  <div class="bazar-item">
+                    <div>
+                      <strong>Sariful</strong>
+                      <span lang="bn">২৭ ডিসে • চাল, মুরগি ও সবজি</span>
+                    </div>
+                    <strong class="bazar-amt" lang="bn">৳১,৪৫০</strong>
+                  </div>
+                  <div class="bazar-item">
+                    <div>
+                      <strong>Sujon</strong>
+                      <span lang="bn">২৫ ডিসে • ডাল, তেল ও পেঁয়াজ</span>
+                    </div>
+                    <strong class="bazar-amt" lang="bn">৳৯৮০</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Ledger -->
+              <div class="phone-panel" data-panel="ledger" hidden>
+                <div class="section-label" lang="bn">সদস্যদের মাসিক হিসাব</div>
+                <div class="ledger-list">
+                  <div class="ledger-row">
+                    <div>
+                      <strong>Apu</strong>
+                      <span lang="bn">৩৮.৫ মিল • বাজার ৳৩,৫০০</span>
+                    </div>
+                    <span class="surplus" lang="bn">+৳১,২৪০</span>
+                  </div>
+                  <div class="ledger-row">
+                    <div>
+                      <strong>Foysal</strong>
+                      <span lang="bn">৪২ মিল • বাজার ৳১,৮০০</span>
+                    </div>
+                    <span class="due" lang="bn">-৳৬৫৭</span>
+                  </div>
+                  <div class="ledger-row">
+                    <div>
+                      <strong>Zilani</strong>
+                      <span lang="bn">৩৬ মিল • বাজার ৳২,২০০</span>
+                    </div>
+                    <span class="surplus" lang="bn">+৳৯৪</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="phone-nav" aria-label="App preview tabs">
+              <button type="button" class="phone-tab is-active" data-tab="home" lang="bn">হোম</button>
+              <button type="button" class="phone-tab" data-tab="meals" lang="bn">মিল</button>
+              <button type="button" class="phone-tab" data-tab="bazar" lang="bn">বাজার</button>
+              <button type="button" class="phone-tab" data-tab="ledger" lang="bn">হিসাব</button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Everything a Mess Needs</p>
+          <h2>Designed for fast daily logging and zero month-end confusion.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🍽️</div>
+            <h3>Today's Meal First</h3>
+            <p>Open Home and immediately see today's Breakfast/Sehri, Lunch, Dinner, and total headcount for cooking.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>One-Tap Meal Stepper</h3>
+            <p>Log 0, 0.5, 1, 1.5, or 2 meals in a single tap, add guests with <code>+অতিথি</code>, and switch to Sehri mode during Ramadan.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🛒</div>
+            <h3>Bazar Log &amp; Serial</h3>
+            <p>Record every bazar trip with amount and notes, filter by buyer, and view your monthly bazar serial list cleanly.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3>Automatic Meal Rate &amp; Ledger</h3>
+            <p>Real-time meal rate calculation shows each member's total meals, bazar contribution, and exact surplus or due.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">💬</div>
+            <h3>WhatsApp Group Summary</h3>
+            <p>Copy a clean, formatted Bangla monthly summary for WhatsApp or Messenger with a single tap.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🌙</div>
+            <h3>Offline Cache &amp; Dark Mode</h3>
+            <p>Access saved monthly data even when offline, and switch effortlessly between light and dark themes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Simple Workflow</p>
+          <h2>Up and running in three steps.</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3>Sign in with your PIN</h3>
+            <p>Each member signs in with their name and 4–6 digit PIN. Managers get extra controls to edit past meals or any member.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3>Log meals &amp; bazar daily</h3>
+            <p>Members tap their daily meal counts in seconds and buyers add bazar expenses right after shopping.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3>Settle up at month end</h3>
+            <p>Check the live ledger to see who receives and who pays, then share the formatted summary in your mess group chat.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="accordion" aria-label="Frequently asked questions">
+          <details open>
+            <summary>Can members edit their own meals?</summary>
+            <div class="faq-body">
+              <p>Yes. Members can log and update today's meals directly. Past dates are locked for members so the monthly count stays accurate, while managers can adjust any date or member.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does it support Ramadan Sehri mode?</summary>
+            <div class="faq-body">
+              <p>Yes! Switch the morning slot between <span lang="bn">সকালের নাস্তা</span> and <span lang="bn">সেহরি</span> from the meal editor or settings, and all labels update across the app.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What happens if I don't have internet?</summary>
+            <div class="faq-body">
+              <p>MessFood caches your monthly dashboard locally so you can still view meals, bazar entries, and balances offline.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How is the meal rate calculated?</summary>
+            <div class="faq-body">
+              <p>Meal rate is calculated automatically as <strong>Total Bazar ÷ Total Meals</strong> for the selected month, and each member's balance is <strong>Bazar Paid − (Meals × Meal Rate)</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download / CTA -->
+    <section id="download" class="section cta-section">
+      <div class="container cta-box">
+        <div>
+          <h2>Ready to simplify your mess?</h2>
+          <p>Switch from messy notebooks and Excel sheets to MessFood.</p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-primary" id="cta-summary-btn">
+            View Sample WhatsApp Report
+          </button>
+          <a class="btn btn-secondary" href="#top">Back to Top</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>MessFood</strong> — Built for hassle-free mess management.</p>
+      <p class="footer-note">Lightweight, fast, and Bangla-first.</p>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog for WhatsApp Summary Preview -->
+  <dialog id="summary-dialog" closedby="any" aria-labelledby="summary-dialog-title">
+    <div class="dialog-head">
+      <h1 id="summary-dialog-title">WhatsApp Group Summary</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-close" aria-label="Close dialog">✕</button>
+      </form>
+    </div>
+    <pre class="summary-preview" id="summary-text" lang="bn" tabindex="0" role="region" aria-label="Formatted Bangla group summary">*মেস ম্যানেজার — ডিসেম্বর ২০২৬*
+━━━━━━━━━━━━━━━━━━━━
+মিল রেট: ৳৫৮.৫০
+মোট বাজার: ৳১৮,৪২০
+মোট মিল: ৩১৫
+সদস্য: ৮ জন
+
+*সদস্যদের হিসাব:*
+• Apu: ৩৮.৫ মিল | বাজার ৳৩,৫০০ | পাবেন +৳১,২৪০.০০
+• Foysal: ৪২ মিল | বাজার ৳১,৮০০ | দিবেন -৳৬৫৭.০০
+• Zilani: ৩৬ মিল | বাজার ৳২,২০০ | পাবেন +৳৯৪.০০</pre>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary" id="copy-summary-btn">Copy Summary</button>
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary" autofocus>Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
